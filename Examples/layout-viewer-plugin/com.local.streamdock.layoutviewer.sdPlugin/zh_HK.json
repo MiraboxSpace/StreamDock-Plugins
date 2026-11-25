@@ -1,0 +1,9 @@
+{
+  "Name": "配置查看器",
+  "Description": "顯示按鍵的行列座標，由 0 開始。",
+  "Category": "配置查看器",
+  "com.local.streamdock.layoutviewer.position": {
+    "Name": "按鍵座標",
+    "Tooltip": "拖到按鍵上，即可顯示由 0 開始的行列座標。"
+  }
+}

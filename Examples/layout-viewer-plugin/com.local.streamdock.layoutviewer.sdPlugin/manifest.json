@@ -1,0 +1,39 @@
+{
+  "SDKVersion": 3,
+  "Author": "Local",
+  "Name": "Layout Viewer",
+  "Description": "Shows each key's zero-based row and column when it appears.",
+  "Category": "Layout Viewer",
+  "Icon": "static/App-logo.svg",
+  "CategoryIcon": "static/App-logo.svg",
+  "Version": "1.0.0",
+  "CodePathWin": "plugin/index.js",
+  "CodePathMac": "plugin/index.js",
+  "OS": [
+    { "Platform": "windows", "MinimumVersion": "10" },
+    { "Platform": "mac", "MinimumVersion": "10.15" }
+  ],
+  "Software": { "MinimumVersion": "3.10.188.226" },
+  "Nodejs": { "Version": "20" },
+  "Actions": [
+    {
+      "UUID": "com.local.streamdock.layoutviewer.position",
+      "Name": "Key Position",
+      "Tooltip": "Drag onto a key to display its row and column, starting at 0.",
+      "Icon": "static/App-logo.svg",
+      "Controllers": ["Keypad", "Information", "Knob"],
+      "PropertyInspectorPath": "propertyInspector/index.html",
+      "DisableAutomaticStates": true,
+      "UserTitleEnabled": true,
+      "SupportedInMultiActions": false,
+      "States": [
+        {
+          "Image": "static/key.svg",
+          "TitleAlignment": "center",
+          "FontSize": "14",
+          "TitleColor": "#FFFFFF"
+        }
+      ]
+    }
+  ]
+}
