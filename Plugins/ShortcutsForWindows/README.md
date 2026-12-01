@@ -28,7 +28,9 @@ A StreamDock plugin that puts Windows shortcuts on your deck. The first action i
 
 ## Install
 
-**Ready-made package:** download `com.mcristoni.windows-shortcuts.sdPlugin.zip` from the [latest release](https://github.com/MCristoni/windows-shortcuts-streamdeck/releases/latest), close the app, extract the zip into `%APPDATA%\HotSpot\StreamDock\plugins\` and start the app again. The action appears in the **Shortcuts for Windows** category.
+**Ready-made package:** download `com.mcristoni.windows-shortcuts.sdPlugin` from the [latest release](https://github.com/MCristoni/windows-shortcuts-streamdeck/releases/latest) and open it in the app. The action appears in the **Shortcuts for Windows** category.
+
+The package is a zip archive with a single top-level folder named after it, so it can also be installed by hand: rename it to `com.mcristoni.windows-shortcuts.sdPlugin.zip`, close the app, extract it into `%APPDATA%\HotSpot\StreamDock\plugins\` and start the app again.
 
 **From source** (Windows, Node.js 20 or newer):
 
@@ -37,7 +39,14 @@ npm install
 npm run build
 ```
 
-The plugin is built into `com.mcristoni.windows-shortcuts.sdPlugin/bin/plugin.js`. Copy the `com.mcristoni.windows-shortcuts.sdPlugin` folder into the StreamDock plugins folder, or run `npm run pack` to create the installers in `dist/`.
+The plugin is built into `com.mcristoni.windows-shortcuts.sdPlugin/bin/plugin.js`. Copy the `com.mcristoni.windows-shortcuts.sdPlugin` folder into the StreamDock plugins folder, or run `npm run pack` to write both installers to `dist/`:
+
+| File | For |
+| --- | --- |
+| `com.mcristoni.windows-shortcuts.sdPlugin` | StreamDock-based apps (Fifine Control Deck, Mirabox StreamDock) |
+| `com.mcristoni.windows-shortcuts.streamDeckPlugin` | Elgato Stream Deck |
+
+The StreamDock package is written by `tools/make-installer.mjs`, which reads the archive back after writing it and fails the build unless it has exactly one top-level folder named `com.mcristoni.windows-shortcuts.sdPlugin`, forward-slash entry names and a `manifest.json`.
 
 ## How it works
 

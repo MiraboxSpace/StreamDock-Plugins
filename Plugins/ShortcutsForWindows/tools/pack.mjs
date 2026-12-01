@@ -1,9 +1,10 @@
 // Builds the plugin and writes the release artifacts to dist/ (npm run pack):
-//   com.mcristoni.windows-shortcuts.streamDeckPlugin -> Elgato Stream Deck installer (double-click to install)
-//   com.mcristoni.windows-shortcuts.sdPlugin.zip     -> StreamDock / Fifine Control Deck (extract into the plugins folder)
-// A .streamDeckPlugin file is a zip whose root is the .sdPlugin folder, so the StreamDock zip is the same bytes.
+//   com.mcristoni.windows-shortcuts.streamDeckPlugin -> Elgato Stream Deck (double-click to install)
+//   com.mcristoni.windows-shortcuts.sdPlugin         -> StreamDock / Fifine Control Deck (open it in the app)
+// Both are zip archives whose single root is the .sdPlugin folder; they differ only in the extension
+// each app looks for, and StreamDock wants the archive named exactly like that root folder.
 import { execSync } from "node:child_process";
-import { copyFileSync, rmSync } from "node:fs";
+import { rmSync } from "node:fs";
 
 const UUID = "com.mcristoni.windows-shortcuts";
 const OUT_DIR = "dist";
@@ -13,6 +14,6 @@ const run = (command) => execSync(command, { stdio: "inherit" });
 rmSync(OUT_DIR, { recursive: true, force: true });
 run("npm run build");
 run(`npx streamdeck pack ${UUID}.sdPlugin --output ${OUT_DIR} --force --no-update-check`);
-copyFileSync(`${OUT_DIR}/${UUID}.streamDeckPlugin`, `${OUT_DIR}/${UUID}.sdPlugin.zip`);
+run(`node tools/make-installer.mjs ${UUID} ${OUT_DIR}`);
 
-console.log(`\nRelease artifacts:\n  ${OUT_DIR}/${UUID}.streamDeckPlugin\n  ${OUT_DIR}/${UUID}.sdPlugin.zip`);
+console.log(`\nRelease artifacts:\n  ${OUT_DIR}/${UUID}.streamDeckPlugin  (Elgato Stream Deck)\n  ${OUT_DIR}/${UUID}.sdPlugin          (StreamDock / Fifine Control Deck)`);
