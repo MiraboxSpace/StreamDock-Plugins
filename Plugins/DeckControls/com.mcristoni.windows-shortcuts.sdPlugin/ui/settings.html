@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>Controls for Micup</title>
+		<style>
+			:root {
+				color-scheme: dark;
+				--text: #d8d8d8;
+				--muted: #9a9a9a;
+				--line: #3d3d3d;
+				--accent: #7b61ff;
+			}
+			body {
+				margin: 0;
+				padding: 12px;
+				background: #2d2d2d;
+				color: var(--text);
+				font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+			}
+			h2 {
+				margin: 0 0 6px;
+				font-size: 13px;
+				font-weight: 600;
+			}
+			section {
+				border-top: 1px solid var(--line);
+				padding-top: 10px;
+				margin-top: 12px;
+			}
+			section:first-of-type {
+				border-top: 0;
+				margin-top: 0;
+				padding-top: 0;
+			}
+			label {
+				display: block;
+				margin: 8px 0 3px;
+				color: var(--muted);
+			}
+			input,
+			select {
+				width: 100%;
+				box-sizing: border-box;
+				padding: 5px 7px;
+				border: 1px solid var(--line);
+				border-radius: 4px;
+				background: #3d3d3d;
+				color: var(--text);
+				font: inherit;
+			}
+			button {
+				padding: 6px 12px;
+				border: 0;
+				border-radius: 4px;
+				background: var(--accent);
+				color: #fff;
+				font: inherit;
+				cursor: pointer;
+			}
+			button.secondary {
+				background: #4a4a4a;
+			}
+			.status {
+				padding: 7px 9px;
+				border-radius: 4px;
+				background: #3a3a3a;
+			}
+			.status.ok {
+				background: #27432f;
+			}
+			.status.warn {
+				background: #4a3a24;
+			}
+			.code {
+				font-size: 20px;
+				font-weight: 700;
+				letter-spacing: 2px;
+				text-align: center;
+				padding: 8px;
+				background: #1f1f1f;
+				border-radius: 4px;
+				user-select: all;
+			}
+			.hint {
+				color: var(--muted);
+				font-size: 12px;
+				margin-top: 6px;
+			}
+			a {
+				color: #9f8cff;
+			}
+			.hide {
+				display: none;
+			}
+		</style>
+	</head>
+	<body>
+		<section>
+			<h2>Micup account</h2>
+			<div id="status" class="status">Loading…</div>
+
+			<div id="signed-out">
+				<label for="instance">Instance</label>
+				<input id="instance" type="text" placeholder="https://micup.gg" spellcheck="false" />
+				<div style="margin-top: 8px"><button id="connect">Connect</button></div>
+				<p class="hint">
+					Your browser approves the sign-in; the plugin never sees your password.
+				</p>
+			</div>
+
+			<div id="waiting" class="hide">
+				<p class="hint" style="margin-bottom: 6px">Approve this code in the browser window that just opened:</p>
+				<div id="code" class="code"></div>
+				<p class="hint">
+					Not signed in there? Sign in at <a id="approve-link" href="#" target="_blank">your instance</a> and
+					approve. The code lasts five minutes.
+				</p>
+				<button id="cancel" class="secondary">Cancel</button>
+			</div>
+
+			<div id="signed-in" class="hide"><button id="sign-out" class="secondary">Sign out</button></div>
+		</section>
+
+		<!-- Only the field this key actually uses is shown. -->
+		<section id="shortcut-section" class="hide">
+			<h2 id="shortcut-title">Shortcut</h2>
+			<input id="combo" type="text" spellcheck="false" />
+			<p class="hint">
+				This key presses Micup's own shortcut, so it has to work while Micup is in the background. In Micup, open
+				<strong>Settings → Keyboard shortcuts</strong>, set the shortcut for
+				<strong id="micup-action">this action</strong> and turn on <strong>Global keybind</strong>. Avoid giving
+				the same combination to two shortcuts.
+			</p>
+		</section>
+
+		<section id="channel-section" class="hide">
+			<h2>Voice channel</h2>
+			<label for="guild">Server</label>
+			<select id="guild"><option value="">Loading…</option></select>
+			<label for="channel">Channel</label>
+			<select id="channel"><option value="">Choose a server first</option></select>
+			<p class="hint">
+				Pressing the key opens the channel and then presses Micup's <strong>Switch voice channel</strong>
+				shortcut, which joins whatever channel is open. The key turns green while you are in it.
+			</p>
+			<label for="switch-combo">"Switch voice channel" shortcut</label>
+			<input id="switch-combo" type="text" placeholder="ctrl+shift+f12" spellcheck="false" />
+			<label for="disconnect-combo">"Disconnect from voice" shortcut</label>
+			<input id="disconnect-combo" type="text" placeholder="ctrl+shift+f10" spellcheck="false" />
+			<p class="hint">
+				Micup ships neither of these, so create both in
+				<strong>Settings → Keyboard shortcuts → Add shortcut</strong> with
+				<strong>Global keybind</strong> on. The first joins the channel; the second is what the key uses to
+				leave when you are already in it.
+			</p>
+		</section>
+
+		<section id="title-section" class="hide">
+			<h2>Key text</h2>
+			<input id="key-title" type="text" spellcheck="false" />
+			<p class="hint" id="title-hint">Leave empty for the default.</p>
+		</section>
+
+		<section id="performance-section" class="hide">
+			<h2>Performance mode shortcut</h2>
+			<input id="performance-combo" type="text" placeholder="ctrl+shift+alt+p" spellcheck="false" />
+			<p class="hint">
+				Micup does ship this one: <strong>Toggle Performance mode</strong>. Make sure
+				<strong>Global keybind</strong> is on for it.
+			</p>
+			<p class="hint">
+				Micup never reports whether performance mode is on, so the key remembers what it did. If you toggle it
+				inside the app, press the key once to line them up again.
+			</p>
+		</section>
+
+		<section id="status-section" class="hide">
+			<h2>Status to set</h2>
+			<select id="presence">
+				<option value="online">Online</option>
+				<option value="idle">Idle</option>
+				<option value="dnd">Do not disturb</option>
+				<option value="invisible">Invisible</option>
+			</select>
+			<p class="hint">
+				This key changes your status straight through Micup's API — no keyboard shortcut involved. It lights up
+				while this is your current status, and it needs the account connected above.
+			</p>
+		</section>
+
+		<script>
+			let socket;
+			let uuid;
+			let actionId;
+			let actionSettings = {};
+
+			const $ = (id) => document.getElementById(id);
+			const show = (id, visible) => $(id).classList.toggle("hide", !visible);
+
+			const VOICE_CHANNEL = "com.mcristoni.windows-shortcuts.voice-channel";
+			const TITLE_ACTION = {
+				"com.mcristoni.windows-shortcuts.volume": { placeholder: "{volume}", vars: "{volume}" },
+				"com.mcristoni.windows-shortcuts.performance": { placeholder: "Performance\n{state}", vars: "{state}" }
+			};
+
+			const SHORTCUT_FIELD = {
+				"com.mcristoni.windows-shortcuts.mute": {
+					title: "Mute shortcut",
+					key: "muteCombo",
+					placeholder: "ctrl+shift+m",
+					micupAction: "Mute or unmute microphone"
+				},
+				"com.mcristoni.windows-shortcuts.deafen": {
+					title: "Deafen shortcut",
+					key: "deafenCombo",
+					placeholder: "ctrl+shift+d",
+					micupAction: "Turn audio on or off"
+				},
+				"com.mcristoni.windows-shortcuts.camera": {
+					title: "Camera shortcut",
+					key: "cameraCombo",
+					placeholder: "ctrl+shift+f11",
+					micupAction: "Toggle camera"
+				},
+			};
+
+			function sendToPlugin(payload) {
+				if (socket?.readyState !== WebSocket.OPEN) return;
+				socket.send(JSON.stringify({ event: "sendToPlugin", action: actionId, context: uuid, payload }));
+			}
+
+			function saveActionSettings(patch) {
+				actionSettings = { ...actionSettings, ...patch };
+				if (socket?.readyState !== WebSocket.OPEN) return;
+				socket.send(JSON.stringify({ event: "setSettings", context: uuid, payload: actionSettings }));
+			}
+
+			function fillSelect(select, items, selected, emptyLabel) {
+				select.innerHTML = "";
+				if (items.length === 0) {
+					select.append(new Option(emptyLabel, ""));
+					return;
+				}
+				for (const item of items) {
+					const option = new Option(item.name, item.id);
+					option.selected = item.id === selected;
+					select.append(option);
+				}
+				if (!items.some((item) => item.id === selected)) select.selectedIndex = 0;
+			}
+
+			function onGuilds(data) {
+				fillSelect($("guild"), data.guilds, actionSettings.guildId, "No servers found");
+				const guildId = $("guild").value;
+				// The list may settle on a server the user never clicked, so store it anyway:
+				// otherwise the key ends up with a channel and no server, and cannot join.
+				if (guildId && guildId !== actionSettings.guildId) saveActionSettings({ guildId });
+				if (guildId) sendToPlugin({ command: "listChannels", guildId });
+			}
+
+			function onChannels(data) {
+				fillSelect($("channel"), data.channels, actionSettings.channelId, "No voice channels");
+			}
+
+			function showVolumeFields() {
+				const mode = $("volume-mode").value;
+				show("volume-step-row", mode === "up" || mode === "down");
+				show("volume-level-row", mode === "set");
+			}
+
+			function onStatus(data) {
+				const box = $("status");
+				if (data.signedIn) {
+					const where = !data.live ? "connecting…" : data.inVoice ? "in a voice channel" : "not in a voice channel";
+					box.textContent = `Signed in as ${data.username || "your account"} — ${where}`;
+					box.className = "status ok";
+				} else {
+					const field = SHORTCUT_FIELD[actionId];
+					box.textContent = field
+						? "Not signed in. The key still works, but cannot show the real state."
+						: "Not signed in. This key needs an account to work.";
+					box.className = "status warn";
+				}
+				show("signed-in", data.signedIn);
+				show("signed-out", !data.signedIn);
+				if (data.signedIn) show("waiting", false);
+
+				if (document.activeElement !== $("instance")) $("instance").value = data.instance ?? "";
+
+				const field = SHORTCUT_FIELD[actionId];
+				if (field && document.activeElement !== $("combo")) $("combo").value = data[field.key] ?? "";
+				if (actionId === "com.mcristoni.windows-shortcuts.performance" && document.activeElement !== $("performance-combo")) {
+					$("performance-combo").value = data.performanceCombo ?? "";
+				}
+				if (actionId === VOICE_CHANNEL) {
+					if (document.activeElement !== $("switch-combo")) $("switch-combo").value = data.switchChannelCombo ?? "";
+					if (document.activeElement !== $("disconnect-combo")) {
+						$("disconnect-combo").value = data.disconnectCombo ?? "";
+					}
+				}
+				if (actionId === VOICE_CHANNEL && data.signedIn) sendToPlugin({ command: "listGuilds" });
+			}
+
+			function onLogin(data) {
+				const box = $("status");
+				if (data.phase === "waiting") {
+					show("waiting", true);
+					show("signed-out", false);
+					$("code").textContent = data.code;
+					$("approve-link").href = data.approveUrl;
+					box.textContent = "Waiting for approval in your browser…";
+					box.className = "status warn";
+				} else if (data.phase === "failed") {
+					show("waiting", false);
+					show("signed-out", true);
+					box.textContent = data.message;
+					box.className = "status warn";
+				}
+			}
+
+			$("connect").addEventListener("click", () => sendToPlugin({ command: "login", instance: $("instance").value }));
+			$("cancel").addEventListener("click", () => {
+				sendToPlugin({ command: "cancelLogin" });
+				show("waiting", false);
+				show("signed-out", true);
+			});
+			$("sign-out").addEventListener("click", () => sendToPlugin({ command: "signOut" }));
+			$("instance").addEventListener("change", () => sendToPlugin({ command: "saveSettings", instance: $("instance").value }));
+			$("combo").addEventListener("change", () => {
+				const field = SHORTCUT_FIELD[actionId];
+				if (field) sendToPlugin({ command: "saveSettings", [field.key]: $("combo").value });
+			});
+			$("presence").addEventListener("change", () => saveActionSettings({ status: $("presence").value }));
+			$("guild").addEventListener("change", () => {
+				saveActionSettings({ guildId: $("guild").value, channelId: "" });
+				sendToPlugin({ command: "listChannels", guildId: $("guild").value });
+			});
+			$("channel").addEventListener("change", () =>
+				saveActionSettings({ guildId: $("guild").value, channelId: $("channel").value })
+			);
+			$("key-title").addEventListener("change", () => saveActionSettings({ title: $("key-title").value }));
+			$("performance-combo").addEventListener("change", () =>
+				sendToPlugin({ command: "saveSettings", performanceCombo: $("performance-combo").value })
+			);
+			$("volume-mode").addEventListener("change", () => {
+				saveActionSettings({ mode: $("volume-mode").value });
+				showVolumeFields();
+			});
+			$("volume-step").addEventListener("change", () => saveActionSettings({ step: Number($("volume-step").value) }));
+			$("volume-level").addEventListener("change", () =>
+				saveActionSettings({ level: Number($("volume-level").value) })
+			);
+			$("switch-combo").addEventListener("change", () =>
+				sendToPlugin({ command: "saveSettings", switchChannelCombo: $("switch-combo").value })
+			);
+			$("disconnect-combo").addEventListener("change", () =>
+				sendToPlugin({ command: "saveSettings", disconnectCombo: $("disconnect-combo").value })
+			);
+
+			// Stream Deck calls the Elgato name; StreamDock-based apps (Fifine Control Deck) call the
+			// MiraBox one. The handshake is identical, so one function serves both.
+			function connect(port, inPropertyInspectorUUID, registerEvent, _info, actionInfo) {
+				uuid = inPropertyInspectorUUID;
+				let parsed = {};
+				try {
+					parsed = JSON.parse(actionInfo);
+				} catch {
+					parsed = {};
+				}
+				actionId = parsed.action;
+				actionSettings = parsed.payload?.settings ?? {};
+
+				const field = SHORTCUT_FIELD[actionId];
+				if (field) {
+					show("shortcut-section", true);
+					$("shortcut-title").textContent = field.title;
+					$("combo").placeholder = field.placeholder;
+					$("micup-action").textContent = field.micupAction;
+				}
+				if (actionId === VOICE_CHANNEL) show("channel-section", true);
+				const titled = TITLE_ACTION[actionId];
+				if (titled) {
+					show("title-section", true);
+					$("key-title").placeholder = titled.placeholder.replace(/\n/g, " ");
+					$("key-title").value = actionSettings.title ?? "";
+					$("title-hint").textContent =
+						`Leave empty for the default. You can use ${titled.vars}, and a line break splits the text.`;
+				}
+				if (actionId === "com.mcristoni.windows-shortcuts.performance") show("performance-section", true);
+				if (actionId === VOLUME) {
+					show("volume-section", true);
+					$("volume-mode").value = actionSettings.mode ?? "down";
+					$("volume-step").value = actionSettings.step ?? 10;
+					$("volume-level").value = actionSettings.level ?? 50;
+					showVolumeFields();
+				}
+				if (actionId === "com.mcristoni.windows-shortcuts.status") {
+					show("status-section", true);
+					$("presence").value = actionSettings.status ?? "online";
+				}
+
+				socket = new WebSocket(`ws://127.0.0.1:${port}`);
+				socket.onopen = () => {
+					socket.send(JSON.stringify({ event: registerEvent, uuid }));
+					sendToPlugin({ command: "status" });
+				};
+				socket.onmessage = (event) => {
+					let message;
+					try {
+						message = JSON.parse(event.data);
+					} catch {
+						return;
+					}
+					if (message.event === "didReceiveSettings") {
+						actionSettings = message.payload?.settings ?? {};
+						if (actionId === "com.mcristoni.windows-shortcuts.status") $("presence").value = actionSettings.status ?? "online";
+						return;
+					}
+					if (message.event !== "sendToPropertyInspector") return;
+					const payload = message.payload ?? {};
+					if (payload.type === "status") onStatus(payload);
+					if (payload.type === "login") onLogin(payload);
+					if (payload.type === "guilds") onGuilds(payload);
+					if (payload.type === "channels") onChannels(payload);
+				};
+			}
+
+			window.connectElgatoStreamDeckSocket = connect;
+			window.connectMiraBoxSDSocket = connect;
+		</script>
+	</body>
+</html>

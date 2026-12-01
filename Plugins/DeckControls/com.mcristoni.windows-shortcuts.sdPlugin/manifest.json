@@ -1,0 +1,194 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "Name": "Deck Controls",
+  "Version": "1.1.0.0",
+  "Author": "Matheus Cristoni",
+  "Description": "Windows and Micup controls for your deck: Do Not Disturb, mute, deafen, status, voice channel, camera, app volume and performance mode. Each key shows the real state, read live from the app.",
+  "Category": "Deck Controls",
+  "CategoryIcon": "imgs/plugin/category-icon",
+  "CodePath": "bin/plugin.js",
+  "Icon": "imgs/plugin/marketplace",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "20"
+  },
+  "UUID": "com.mcristoni.windows-shortcuts",
+  "Actions": [
+    {
+      "Name": "Do Not Disturb Toggle",
+      "UUID": "com.mcristoni.windows-shortcuts.dnd",
+      "Icon": "imgs/actions/dnd/action",
+      "Tooltip": "Toggles Windows Do Not Disturb",
+      "DisableAutomaticStates": true,
+      "States": [
+        {
+          "Image": "imgs/actions/dnd/dnd-off",
+          "Title": "\nDo Not Disturb\n\n\n\nOff\n",
+          "ShowTitle": true,
+          "FontSize": 10,
+          "FontStyle": "Bold",
+          "TitleAlignment": "middle"
+        },
+        {
+          "Image": "imgs/actions/dnd/dnd-on",
+          "Title": "\nDo Not Disturb\n\n\n\nOn\n",
+          "ShowTitle": true,
+          "FontSize": 10,
+          "FontStyle": "Bold",
+          "TitleAlignment": "middle"
+        }
+      ]
+    },
+    {
+      "Name": "Mute",
+      "UUID": "com.mcristoni.windows-shortcuts.mute",
+      "Icon": "imgs/actions/mute/action",
+      "Tooltip": "Mutes or unmutes your microphone on Micup",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/mute/off",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/mute/on",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Deafen",
+      "UUID": "com.mcristoni.windows-shortcuts.deafen",
+      "Icon": "imgs/actions/deafen/action",
+      "Tooltip": "Deafens or undeafens your audio on Micup",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/deafen/off",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/deafen/on",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Status",
+      "UUID": "com.mcristoni.windows-shortcuts.status",
+      "Icon": "imgs/actions/status/action",
+      "Tooltip": "Sets your Micup status",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/status/online-off",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/status/online-on",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Voice Channel",
+      "UUID": "com.mcristoni.windows-shortcuts.voice-channel",
+      "Icon": "imgs/actions/voice-channel/action",
+      "Tooltip": "Joins a chosen Micup voice channel",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/voice-channel/away",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/voice-channel/here",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Camera",
+      "UUID": "com.mcristoni.windows-shortcuts.camera",
+      "Icon": "imgs/actions/camera/action",
+      "Tooltip": "Turns your camera on or off on Micup",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/camera/off",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/camera/on",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Micup Volume",
+      "UUID": "com.mcristoni.windows-shortcuts.volume",
+      "Icon": "imgs/actions/volume/action",
+      "Tooltip": "Changes the Micup volume in the Windows mixer",
+      "PropertyInspectorPath": "ui/settings.html",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/volume/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Performance mode",
+      "UUID": "com.mcristoni.windows-shortcuts.performance",
+      "Icon": "imgs/actions/performance/action",
+      "Tooltip": "Turns Micup's performance mode on or off",
+      "PropertyInspectorPath": "ui/settings.html",
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/actions/performance/off",
+          "TitleAlignment": "bottom"
+        },
+        {
+          "Image": "imgs/actions/performance/on",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    }
+  ]
+}
